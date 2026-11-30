@@ -19,13 +19,13 @@ Guía para medir y analizar las oscilaciones de un imán colgado de un resorte s
 
 El imán oscila en vertical. Mientras se mueve, el flujo magnético $\Phi$ que atraviesa la bobina de $N$ vueltas cambia y, por la ley de Faraday, entre sus terminales aparece una fem
 
-$$\varepsilon(t) = -N\,\frac{d\Phi}{dt}.$$
+$$\varepsilon(t) = -N\thinspace\frac{d\Phi}{dt}.$$
 
 Del registro de $\varepsilon(t)$ el programa extrae tres cosas:
 
 - La frecuencia dominante $f_0$ del espectro. Si cada ciclo produce un solo pulso positivo, es la frecuencia de oscilación del imán; si el equilibrio del imán está en el plano de la bobina, no lo es (sección 10).
-- La tasa de decaimiento de la amplitud $\gamma$, con $A(t) = A_0\,e^{-\gamma t}$, a partir de cómo decrecen los pulsos.
-- La integral de la fem de un lóbulo, $\int \varepsilon\,dt = N\,\Delta\Phi$, con $\Delta\Phi$ el cambio de flujo entre los dos extremos del recorrido del imán en ese semiciclo. Con el número de vueltas y el radio $R$ de la bobina se obtiene $B_\text{eq} = |\int \varepsilon\,dt| \,/\, (N \pi R^2)$, la variación del campo medio sobre la bobina entre esos dos extremos. $B_\text{eq}$ crece con la amplitud de la oscilación y no es el campo del imán en un punto.
+- La tasa de decaimiento de la amplitud $\gamma$, con $A(t) = A_0\thinspace e^{-\gamma t}$, a partir de cómo decrecen los pulsos.
+- La integral de la fem de un lóbulo, $\int \varepsilon\thinspace dt = N\thinspace\Delta\Phi$, con $\Delta\Phi$ el cambio de flujo entre los dos extremos del recorrido del imán en ese semiciclo. Con el número de vueltas y el radio $R$ de la bobina se obtiene $B_\text{eq} = |\int \varepsilon\thinspace dt| \thinspace/\thinspace(N \pi R^2)$, la variación del campo medio sobre la bobina entre esos dos extremos. $B_\text{eq}$ crece con la amplitud de la oscilación y no es el campo del imán en un punto.
 
 Para un oscilador con amortiguamiento viscoso, $m\ddot{x} + b\dot{x} + kx = 0$, se cumple $\gamma = b/(2m)$, $\omega_0^2 = k/m$ y $\omega_1^2 = \omega_0^2 - \gamma^2$, con $\omega_1 = 2\pi f_0$ la frecuencia angular medida. Las medidas de $f_0$ y $\gamma$ dan dos ecuaciones para tres incógnitas ($m$, $k$, $b$), así que si se conoce una se obtienen las otras dos.
 
@@ -219,7 +219,7 @@ Del registro siempre salen $f_0$, $\gamma$ y la integral de la fem. El resto dep
 | Datos dados | Resultado |
 |---|---|
 | ninguno | $\omega_0$, factor de calidad $Q = \omega_0/(2\gamma)$, decremento logarítmico $2\pi\gamma/\omega_1$, tiempo de decaimiento $1/\gamma$ |
-| `masa_g` | además $k = m\,\omega_0^2$ y $b = 2m\gamma$ |
+| `masa_g` | además $k = m\thinspace\omega_0^2$ y $b = 2m\gamma$ |
 | `masa_g` y `masa_resorte_g` | lo mismo con la masa efectiva $m + m_\text{resorte}/3$ |
 | `k_N_m` | masa efectiva $k/\omega_0^2$ y $b$ |
 | `b_kg_s` | masa efectiva $b/(2\gamma)$ y $k$ |
@@ -237,7 +237,7 @@ El valor de $\gamma$ marcado con `(*)` es el que usan los cálculos siguientes. 
 
 La integral de la fem es la del lóbulo completo de mayor área, en valor absoluto. Un lóbulo cortado por el inicio o el final del registro se descarta.
 
-$B_\text{eq}$ es $|\int \varepsilon\,dt| / (N\pi R^2)$, la variación del campo medio sobre la bobina entre los dos extremos del recorrido del imán en ese semiciclo. Crece con la amplitud, de modo que con el mismo imán una oscilación de la mitad de amplitud da aproximadamente la mitad de $B_\text{eq}$, así que solo se pueden comparar registros soltados desde la misma amplitud. Su incertidumbre incluye solo el ruido de lectura, estimado dentro del lóbulo, y es mucho menor que las incertidumbres sistemáticas.
+$B_\text{eq}$ es $|\int \varepsilon\thinspace dt| / (N\pi R^2)$, la variación del campo medio sobre la bobina entre los dos extremos del recorrido del imán en ese semiciclo. Crece con la amplitud, de modo que con el mismo imán una oscilación de la mitad de amplitud da aproximadamente la mitad de $B_\text{eq}$, así que solo se pueden comparar registros soltados desde la misma amplitud. Su incertidumbre incluye solo el ruido de lectura, estimado dentro del lóbulo, y es mucho menor que las incertidumbres sistemáticas.
 
 ### Advertencias
 
@@ -267,7 +267,7 @@ Que no haya advertencias no demuestra que el resultado sea correcto, porque la z
 3. $\gamma$ se obtiene de cómo decaen los pulsos, y eso coincide con el decaimiento de la amplitud solo si los pulsos conservan su forma. Si el imán se acerca a la bobina, al disminuir la amplitud el imán se acerca menos y los pulsos cambian de altura más rápido que la amplitud. En 20 simulaciones con un dipolo ideal y distintas alturas y amplitudes, $\gamma$ por altura de pulsos quedó entre +1 % y +38 % sobre el valor real (media +12 %), con $R^2$ superior a 0.99 en todos los casos. Por área de los lóbulos quedó entre −21 % y +18 % (media +3 %). Ninguno de los dos métodos es mejor en todas las geometrías, y los dos sesgos crecen aproximadamente con el cuadrado de la amplitud; la sección 10 del notebook explica por qué. Para reducir el sesgo, mantén la amplitud de oscilación pequeña frente a la distancia entre el imán y la bobina. El simulador trata el imán como un dipolo puntual, así que con un imán anular de tamaño comparable a su distancia a la bobina, las magnitudes de estos sesgos no se trasladan, aunque su signo sí. La altura de los pulsos se mide sobre la envolvente suavizada de la señal, que cerca de los extremos del registro se aparta del máximo real de cada pulso; el ajuste descarta esos picos como atípicos.
 4. $B_\text{eq}$ se calcula como si el campo fuera uniforme sobre el área de la bobina. Si `radio_mm` es el radio exterior de la bobina, el área media de las vueltas es menor y $B_\text{eq}$ queda subestimado. Con un imán anular de tamaño comparable a su distancia a la bobina, el campo no es uniforme sobre ella y $B_\text{eq}$ es solo un valor medio equivalente.
 5. $B_\text{eq}$ es proporcional a $1/(N R^2)$, así que los errores en las vueltas y el radio pasan a $B_\text{eq}$. $k$ y $b$ son proporcionales a la masa. Un error del 1 % en la frecuencia de muestreo produce un 2 % en $k$ y un 1 % en $B_\text{eq}$; por eso el programa la estima a partir de la duración de la captura y no usa el valor nominal del sketch.
-6. Si el equilibrio del imán está en el plano de la bobina, la fem va como $x\,\dot{x}$ y oscila al doble de la frecuencia mecánica: $f_0$ sale el doble y $k$, cuatro veces mayor. Si el equilibrio queda algo desplazado, aparece el aviso de f0/2; con una alineación casi perfecta, no. Para descartarlo, comprueba con el osciloscopio que cada ciclo da un solo pulso, o escribe la constante $k$ medida de forma estática junto a la masa, para que la comprobación de consistencia lo detecte.
+6. Si el equilibrio del imán está en el plano de la bobina, la fem va como $x\thinspace\dot{x}$ y oscila al doble de la frecuencia mecánica: $f_0$ sale el doble y $k$, cuatro veces mayor. Si el equilibrio queda algo desplazado, aparece el aviso de f0/2; con una alineación casi perfecta, no. Para descartarlo, comprueba con el osciloscopio que cada ciclo da un solo pulso, o escribe la constante $k$ medida de forma estática junto a la masa, para que la comprobación de consistencia lo detecte.
 7. El programa se probó con registros simulados que conocen sus valores y, para la captura por el puerto serie, con un ESP32 simulado. No se ha contrastado con mediciones nuevas ni con el ESP32 conectado.
 
 ## 11. Problemas frecuentes

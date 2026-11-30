@@ -18,7 +18,7 @@ Se analizan dos simulaciones de decaimiento con 400 núcleos iniciales cada una.
 ![Ajuste exponencial del decaimiento](figures/decay_exponential_fit.png)
 
 - El estimador de máxima verosimilitud, que respeta el carácter acumulado de los datos, da $T_{1/2} = 18.5 \pm 0.9$ s y $35.1 \pm 1.9$ s. Las incertidumbres de los ajustes por mínimos cuadrados, de 0.2 a 0.5 s, subestiman la real porque tratan como independientes puntos que no lo son.
-- Las fluctuaciones entre ejecuciones son las que predice la distribución binomial, con una dispersión relativa de $1/\sqrt{N_0} = 5\,\%$.
+- Las fluctuaciones entre ejecuciones son las que predice la distribución binomial, con una dispersión relativa de $1/\sqrt{N_0} = 5$ %.
 - Los datos de la segunda parte dan una estimación independiente, $17.5 \pm 0.4$ s y $35.5 \pm 0.8$ s, compatible con la primera.
 
 ## Cinemática relativista

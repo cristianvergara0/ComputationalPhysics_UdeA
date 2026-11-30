@@ -24,11 +24,11 @@ En los dos notebooks de los ejemplos, las operaciones de cálculo de las celdas 
 | Energías del skyrmion (Zeeman, anisotropía, intercambio, DMI) | MuMax3 coincide con Ubermag con diferencias relativas de $1.2\times10^{-6}$ o menos; $\langle m_z\rangle=0.42886$ en ambos |
 | Euler explícito de 100 pasos de 1 ps | diferencia máxima de $8.3\times10^{-8}$ por celda con la misma $\gamma_0$, el nivel de la precisión simple |
 | Estado relajado del skyrmion | diferencia máxima de $1.6\times10^{-3}$, entera a lo largo de un modo inestable: el skyrmion circular es un punto de silla, y el skyrmion alargado al que lleva ese modo tiene una energía 1.5 % menor |
-| Frontera del DMI por defecto en MuMax3 (Neumann) | otro modelo: añade $-D^2/2A\,(m_x^2+m_y^2)$, y MuMax3 relaja a $\langle m_z\rangle=0.2277$, como la réplica en `numpy` ($1.6\times10^{-6}$ por celda) |
-| Curva de torque | coincide en los 71 ángulos con una diferencia máxima de $3.9\times10^{-5}$ de la amplitud; la amplitud, $9.487\times10^{5}$ N m$^{-2}$, es $K_\mathrm{eff}$ y no $K=1.18\times10^{6}$ J m$^{-3}$ |
+| Frontera del DMI por defecto en MuMax3 (Neumann) | otro modelo: añade $-D^2/2A\thinspace(m_x^2+m_y^2)$, y MuMax3 relaja a $\langle m_z\rangle=0.2277$, como la réplica en `numpy` ($1.6\times10^{-6}$ por celda) |
+| Curva de torque | coincide en los 71 ángulos con una diferencia máxima de $3.9\times10^{-5}$ de la amplitud; la amplitud, $9.487\times10^{5}\ \mathrm{N\ m^{-2}}$, es $K_\mathrm{eff}$ y no $K=1.18\times10^{6}\ \mathrm{J\ m^{-3}}$ |
 | Tiempo de pared (mediana de 3) | skyrmion: 89.8 s frente a 3.48 s; torque: 470.4 s frente a 1.49 s |
 | Costo de una minimización frente al número de celdas $N$ | Ubermag: $6.15$ s fijos más 4.6 µs por celda; MuMax3, proceso completo: $0.126$ s más 1.0 µs por celda |
-| Curva de torque analizada como una medición | el ajuste directo da $9.00\times10^{5}$ J m$^{-3}$ y un armónico $\sin4\varphi$ falso; corrigiendo el desfase entre $\mathbf M$ y $\mathbf H$ y sumando la anisotropía de forma se recupera $K$ a 0.3 % |
+| Curva de torque analizada como una medición | el ajuste directo da $9.00\times10^{5}\ \mathrm{J\ m^{-3}}$ y un armónico $\sin4\varphi$ falso; corrigiendo el desfase entre $\mathbf M$ y $\mathbf H$ y sumando la anisotropía de forma se recupera $K$ a 0.3 % |
 | Calculador en Numba frente a OOMMF (misma sesión) | energías del skyrmion a $4.4\times10^{-7}$, estado relajado a $5.6\times10^{-7}$ por celda y curva de torque a $6.9\times10^{-9}$ de la amplitud |
 | Tiempo con el calculador en Numba (misma sesión) | skyrmion, 1 minimización y 12 consultas: 3.6 ms frente a 82.4 s; torque, 72 minimizaciones: 21.6 s frente a 462.2 s |
 

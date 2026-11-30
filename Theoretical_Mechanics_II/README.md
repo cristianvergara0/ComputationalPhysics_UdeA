@@ -39,7 +39,7 @@ Se integra con el método RK4 la ecuación de movimiento de una partícula somet
 ![Periodo relativista frente a la amplitud](figures/relativistic_oscillator_period.png)
 
 - Para $x_0 = 1.5$ el periodo es $8.578455 \pm 0.000498$, un 36.5 % mayor que el clásico, y coincide con el periodo exacto calculado por cuadratura, 8.578422. En todo el barrido, la desviación relativa máxima entre ambos es $2.8\times10^{-6}$.
-- La velocidad máxima, $0.882\,c$, coincide con la que fija la conservación de la energía y se acerca a $c$ sin alcanzarla al aumentar la amplitud.
+- La velocidad máxima, $0.882\thinspace c$, coincide con la que fija la conservación de la energía y se acerca a $c$ sin alcanzarla al aumentar la amplitud.
 - El integrador muestra convergencia de cuarto orden y conserva la energía con errores relativos del orden de $10^{-13}$, comparables al redondeo acumulado.
 
 ## Circuitos eléctricos con los formalismos de Lagrange y Hamilton
@@ -49,7 +49,7 @@ La carga del capacitor hace de coordenada generalizada, la inductancia de masa y
 ![Dinámica y retrato de fase del circuito LCR](figures/lcr_phase_portrait.png)
 
 - Las simulaciones con `odeint` y con `solve_ivp`, esta última con valores típicos de laboratorio en unidades SI, reproducen la solución analítica del circuito subamortiguado con errores relativos de $4\times10^{-8}$ y $7\times10^{-9}$.
-- El balance $H(t) + \int_0^t R I^2\,dt' = H(0)$, forma integrada de $\dot H = -RI^2$, se cumple con una discrepancia de $2\times10^{-8}$ de la energía inicial.
+- El balance $H(t) + \int_0^t R I^2\thinspace dt' = H(0)$, forma integrada de $\dot H = -RI^2$, se cumple con una discrepancia de $2\times10^{-8}$ de la energía inicial.
 - La juntura de Josephson se presenta como un inductor no lineal, pues tomando como coordenada la diferencia de fase entre los superconductores el circuito equivale a un péndulo, cuya anarmonicidad es la base de los qubits superconductores.
 
 ## Ejecución

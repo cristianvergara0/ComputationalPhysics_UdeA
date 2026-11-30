@@ -15,10 +15,10 @@
 |---|---|---|
 | 1.A | Límite elástico de varillas: estadística descriptiva e intervalos de confianza con $\sigma$ conocida | Intervalos del 90 % y del 92 % para la media; curtosis compatible con una distribución normal |
 | 1.B | Grado de polimerización: diagrama de caja e intervalo con la distribución $t$ | Intervalo del 95 % de (405.4, 413.8); un promedio de 440 no es plausible |
-| 2.A | Materia orgánica en el suelo: prueba $t$ bilateral | Valor p de 0.089: se rechaza $\mu = 3\,\%$ al 10 %, pero no al 5 % |
+| 2.A | Materia orgánica en el suelo: prueba $t$ bilateral | Valor p de 0.089: se rechaza $\mu = 3$ % al 10 %, pero no al 5 % |
 | 2.B | Detectores de mercurio: prueba $t$ y tamaño de muestra | No se rechaza $\mu = 1$ mg (valor p de 0.38); se requieren 24 observaciones con la aproximación normal y 26 con la $t$ no central |
 | 3.A | Altura y precio de locales: correlación y recta de mínimos cuadrados | $r = 0.94$; la recta explica el 88.8 % de la variación del precio |
-| 3.B | $\Delta$CO y $\Delta$NOy: regresión, intervalo de predicción e influencia | La observación con $\Delta$CO = 720 tiene palanca 0.85 y distancia de Cook 3.96; sin ella, el pronóstico para $\Delta$CO = 400 baja de 17.2 a 14.8 |
+| 3.B | ΔCO y ΔNOy: regresión, intervalo de predicción e influencia | La observación con ΔCO = 720 tiene palanca 0.85 y distancia de Cook 3.96; sin ella, el pronóstico para ΔCO = 400 baja de 17.2 a 14.8 |
 
 ![Regresión con y sin la observación influyente](figures/regression_influence.png)
 
