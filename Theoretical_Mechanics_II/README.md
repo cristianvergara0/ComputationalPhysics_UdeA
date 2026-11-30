@@ -1,6 +1,6 @@
 # Theoretical Mechanics II
 
-**Abstract.** This folder gathers four projects in analytical mechanics and nonlinear dynamics. A magnetic pendulum with three attracting magnets has intertwined basins of attraction: the capturing magnet depends sensitively on the initial position, and the fraction of uncertain initial conditions scales as a power of the resolution, a signature of doubly transient chaos. A simulation of a spinning football includes drag and the Magnus force, is validated against the exact trajectory in vacuum, and quantifies how spin, spin-axis tilt and wind change the lateral deviation, height and range of a free kick. A relativistic harmonic oscillator integrated with a fourth-order Runge-Kutta scheme reproduces the exact period, computed by quadrature, to within 3 × 10⁻⁶ and shows how the period grows with amplitude as the speed saturates below c. Finally, electrical circuits are described with the Lagrangian and Hamiltonian formalisms, including dissipation through the Rayleigh function, an energy-balance check, and the Josephson junction as a nonlinear inductor.
+**Abstract.** This folder gathers four projects in analytical mechanics and nonlinear dynamics. A magnetic pendulum with three attracting magnets has intertwined basins of attraction. The magnet that captures the bob depends sensitively on the initial position, and the fraction of uncertain initial conditions scales as a power of the resolution, a signature of doubly transient chaos. A simulation of a spinning football includes drag and the Magnus force, is validated against the exact trajectory in vacuum, and quantifies how spin, spin-axis tilt and wind change the lateral deviation, height and range of a free kick. A relativistic harmonic oscillator integrated with a fourth-order Runge-Kutta scheme reproduces the exact period, computed by quadrature, to within 3 × 10⁻⁶ and shows how the period grows with amplitude as the speed saturates below c. Finally, electrical circuits are described with the Lagrangian and Hamiltonian formalisms, including dissipation through the Rayleigh function, an energy-balance check, and the Josephson junction as a nonlinear inductor.
 
 ## Contenido
 
@@ -50,7 +50,7 @@ La carga del capacitor hace de coordenada generalizada, la inductancia de masa y
 
 - Las simulaciones con `odeint` y con `solve_ivp`, esta última con valores típicos de laboratorio en unidades SI, reproducen la solución analítica del circuito subamortiguado con errores relativos de $4\times10^{-8}$ y $7\times10^{-9}$.
 - El balance $H(t) + \int_0^t R I^2\,dt' = H(0)$, forma integrada de $\dot H = -RI^2$, se cumple con una discrepancia de $2\times10^{-8}$ de la energía inicial.
-- La juntura de Josephson se presenta como un inductor no lineal: tomando como coordenada la diferencia de fase entre los superconductores, el circuito equivale a un péndulo, cuya anarmonicidad es la base de los qubits superconductores.
+- La juntura de Josephson se presenta como un inductor no lineal, pues tomando como coordenada la diferencia de fase entre los superconductores el circuito equivale a un péndulo, cuya anarmonicidad es la base de los qubits superconductores.
 
 ## Ejecución
 

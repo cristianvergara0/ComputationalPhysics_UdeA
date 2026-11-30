@@ -39,7 +39,7 @@ La carpeta [`semi_empirical_mass_formula_a131/`](semi_empirical_mass_formula_a13
 ![Residuos de la fórmula semiempírica](figures/semf_residuals.png)
 
 - Con los coeficientes ajustados y el término de apareamiento, el residuo cuadrático medio es de 3.0 MeV para $A \geq 16$, y los residuos se concentran en los números mágicos 28, 50, 82 y 126.
-- La parábola de masas de los isóbaros de $A = 131$ tiene su mínimo de masa atómica en $Z_\mathrm{A} = 54.30$, en acuerdo con el cero del $Q_\beta$ experimental, $Z_p + 1/2 = 54.24 \pm 0.03$: el isóbaro estable es $^{131}\mathrm{Xe}$. El mínimo de la masa nuclear, en $Z = 54.71$, está desplazado, por lo que la comparación exige usar masas atómicas.
+- La parábola de masas de los isóbaros de $A = 131$ tiene su mínimo de masa atómica en $Z_\mathrm{A} = 54.30$, en acuerdo con el cero del $Q_\beta$ experimental, $Z_p + 1/2 = 54.24 \pm 0.03$, así que el isóbaro estable es $^{131}\mathrm{Xe}$. El mínimo de la masa nuclear, en $Z = 54.71$, está desplazado, por lo que la comparación exige usar masas atómicas.
 - La parábola reproduce los valores de $Q_\beta$ con diferencias de a lo sumo 0.23 MeV para $Z \geq 50$, y falla junto al cierre de capa de $^{132}\mathrm{Sn}$.
 
 ## Núcleos espejo y radio de Coulomb
@@ -49,7 +49,7 @@ La carpeta [`mirror_nuclei_coulomb_radius/`](mirror_nuclei_coulomb_radius/) cont
 ![Energía de desplazamiento coulombiano frente a A^(2/3)](figures/mirror_nuclei_coulomb_fit.png)
 
 - El ajuste lineal en $A^{2/3}$ describe los datos con un residuo de unos 0.13 MeV y da $r_0 = 1.221 \pm 0.012$ fm, donde la incertidumbre es solo estadística.
-- La forma del modelo pesa más que la estadística: los modelos que describen bien los datos dan $r_0$ entre 1.22 y 1.25 fm, en el rango de los radios de carga medidos por dispersión de electrones.
+- La forma del modelo pesa más que la estadística, pues los modelos que describen bien los datos dan $r_0$ entre 1.22 y 1.25 fm, en el rango de los radios de carga medidos por dispersión de electrones.
 - Los residuos alternan con la paridad del número de protones y cambian bruscamente en los cierres de capa de $^{16}\mathrm{O}$ y $^{40}\mathrm{Ca}$, efectos que una esfera uniformemente cargada no contiene.
 
 ## Ejecución

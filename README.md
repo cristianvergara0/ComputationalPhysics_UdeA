@@ -1,6 +1,6 @@
 # Computational Physics - Universidad de Antioquia
 
-This repository compiles the computational work and simulations carried out as part of the Physics program at **Universidad de Antioquia**.
+This repository collects the simulations and computational work carried out during the Physics program at Universidad de Antioquia.
 It includes Jupyter notebooks, data files, and visualizations covering different courses and academic projects.
 
 ---
@@ -37,9 +37,7 @@ It includes Jupyter notebooks, data files, and visualizations covering different
 
 ## Objective
 
-* Document and organize the computational work carried out at the university.
-* Serve as an academic portfolio in computational physics and data science.
-* Facilitate the reuse and improvement of code and analyses.
+The repository keeps the computational work of the degree in one place and serves as an academic portfolio in computational physics and data analysis. The code is organized so that anyone can rerun the analyses, reuse them or improve them.
 
 ---
 

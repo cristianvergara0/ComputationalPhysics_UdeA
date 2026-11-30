@@ -1,6 +1,6 @@
 # Experimental Physics IV
 
-**Abstract.** This folder contains four data analyses from the Experimental Physics IV laboratory. Boltzmann's constant is studied through the current-voltage characteristic of a diode: a logarithmic fit gives an ideality factor n = 1.83 when the exact value of k_B is used, and k_B = 1.26 × 10⁻²³ J/K when n = 2 is assumed, which shows that both quantities cannot be separated with measurements at a single temperature. A photoelectric device is characterized for three laser colors and two distances, with uncertainties propagated from the multimeter specifications. Counts from a scintillation detector are tested against the Poisson distribution with chi-square and dispersion tests, and the activity of a sample is assessed against the background; the same notebook solves exercises with the binomial and Poisson distributions. Finally, the light transmitted by eight lager beers is compared with that of water. The analysis shows that detector saturation, not the samples, produces the apparent absorption peaks, and proposes an absorbance measurement at 430 nm, the standard wavelength for beer color.
+**Abstract.** This folder contains four data analyses from the Experimental Physics IV laboratory. Boltzmann's constant is studied through the current-voltage characteristic of a diode. A logarithmic fit gives an ideality factor n = 1.83 when the exact value of k_B is used, and k_B = 1.26 × 10⁻²³ J/K when n = 2 is assumed, so both quantities cannot be separated with measurements at a single temperature. A photoelectric device is characterized for three laser colors and two distances, with uncertainties propagated from the multimeter specifications. Counts from a scintillation detector are tested against the Poisson distribution with chi-square and dispersion tests, and the activity of a sample is assessed against the background; the same notebook solves exercises with the binomial and Poisson distributions. Finally, the light transmitted by eight lager beers is compared with that of water. The analysis shows that the apparent absorption peaks come from detector saturation rather than from the samples, and proposes an absorbance measurement at 430 nm, the standard wavelength for beer color.
 
 ## Contenido
 
@@ -19,7 +19,7 @@ Se ajusta en escala logarítmica la característica corriente-voltaje de un diod
 
 - Los dos conjuntos de datos describen la misma característica, con $nV_T = 47.2 \pm 0.3$ mV en el ajuste conjunto.
 - Con $k_B$ exacta, el factor de idealidad es $n = 1.83 \pm 0.01$. Suponiendo $n = 2$, se obtiene $k_B = (1.26 \pm 0.01)\times10^{-23}$ J/K, un 8.4 % por debajo del valor de CODATA. Separar $n$ y $k_B$ requiere medir la característica a varias temperaturas.
-- Para una ley exponencial, el ajuste en escala logarítmica es el adecuado: un ajuste sin pesos en escala lineal queda dominado por los pocos puntos de corriente alta.
+- Para una ley exponencial el ajuste adecuado es en escala logarítmica, pues un ajuste sin pesos en escala lineal queda dominado por los pocos puntos de corriente alta.
 
 ## Efecto fotoeléctrico
 
@@ -27,7 +27,7 @@ Se mide el voltaje de un dispositivo fotoeléctrico en función de la corriente 
 
 ![Voltaje frente a corriente](figures/photoelectric_voltage_current.png)
 
-- Para cada corriente y distancia, el voltaje crece con la frecuencia de la luz: la menor diferencia entre colores, 151 mV, es mucho mayor que la mayor incertidumbre individual, 4.9 mV.
+- Para cada corriente y distancia, el voltaje crece con la frecuencia de la luz, y la menor diferencia entre colores, 151 mV, es mucho mayor que la mayor incertidumbre individual, 4.9 mV.
 - Al acercar el láser, el voltaje aumenta para corrientes distintas de cero, y a 0 nA la diferencia entre distancias es compatible con cero. La intensidad modifica la señal, pero el voltaje máximo lo fija la energía de cada fotón.
 
 ## Estadística de Poisson con un tubo escintilador

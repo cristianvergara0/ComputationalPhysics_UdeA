@@ -14,7 +14,7 @@ $$
 \mathcal H=-J_1\sum_{\langle i,j\rangle}S_iS_j-J_2\sum_{\langle\langle i,j\rangle\rangle}S_iS_j-h\sum_iS_i .
 $$
 
-Es una reducción a un solo plano del modelo de Heisenberg tridimensional que Markna et al. (2026) usan para la manganita GdMn$_{1-x}$Ni$_x$O$_3$. La reducción conserva la competencia entre $J_1$ y $J_2$, que fija el tipo de orden, y permite un estudio sistemático con control de errores; a cambio, el modelo pertenece a otra clase de universalidad, de modo que el objetivo no es reproducir los valores del material sino entender la física de la transición y del efecto magnetocalórico (EMC) en este antiferromagneto frustrado.
+Es una reducción a un solo plano del modelo de Heisenberg tridimensional que Markna et al. (2026) usan para la manganita GdMn$_{1-x}$Ni$_x$O$_3$. La reducción conserva la competencia entre $J_1$ y $J_2$, que fija el tipo de orden, y permite un estudio sistemático con control de errores; a cambio, el modelo pertenece a otra clase de universalidad, de modo que el objetivo es entender la física de la transición y del efecto magnetocalórico (EMC) en este antiferromagneto frustrado, más que reproducir los valores del material.
 
 El trabajo responde las preguntas de un proyecto de curso (Parte A: curvas termodinámicas para $L=16$ y $24$ con fronteras periódicas y libres; Parte B: temperatura de transición, EMC, poder de enfriamiento relativo, escalado de tamaño finito y clases de universalidad) y las extiende con un análisis de tamaño finito hasta $L=64$, el diagrama de fase $T_c(g)$ frente a la literatura y un estudio detallado del EMC.
 
@@ -79,7 +79,7 @@ antiferromagnetic_ising2d_magnetocaloric_effect/
 └── README.md
 ```
 
-La carpeta `data/`, con los resultados crudos de las simulaciones, no se incluye en el repositorio: se genera al ejecutar el notebook.
+La carpeta `data/`, con los resultados crudos de las simulaciones, no se incluye en el repositorio, porque se genera al ejecutar el notebook.
 
 ## Instalación y ejecución
 
@@ -109,9 +109,9 @@ En PowerShell, por ejemplo: `$env:ISINGJ1J2_WORKERS = "12"`.
 
 ## Limitaciones
 
-- El modelo es bidimensional, de espines de Ising y sin acoplamiento entre planos ni anisotropía: sirve para estudiar la física de la frustración $J_1$–$J_2$ y la estructura del EMC en un antiferromagneto stripe, no para predecir valores del material.
+- El modelo es bidimensional, de espines de Ising y sin acoplamiento entre planos ni anisotropía, así que sirve para estudiar la física de la frustración $J_1$–$J_2$ y la estructura del EMC en un antiferromagneto stripe, pero no para predecir valores del material.
 - Los exponentes son efectivos para $L\leq64$ y sus errores son solo estadísticos; cerca del punto de Potts de 4 estados las correcciones al escalado son logarítmicas. $1/\nu$ tiene errores de 0.2 a 0.25 y por sí solo no discrimina entre clases.
-- El orden de la transición en $g=0.6$ no queda decidido: una transición de primer orden extremadamente débil solo se manifestaría con tamaños mucho mayores, inaccesibles con el Metrópolis local, cuyo tiempo de autocorrelación en la transición crece como $L^{z}$ con $z\approx2$.
+- El orden de la transición en $g=0.6$ no queda decidido, pues una transición de primer orden extremadamente débil solo se manifestaría con tamaños mucho mayores, inaccesibles con el Metrópolis local, cuyo tiempo de autocorrelación en la transición crece como $L^{z}$ con $z\approx2$.
 - Con fronteras libres solo se usaron tamaños hasta $L=32$: los cruces de $\xi/L$ y de $U$ quedan todavía un 2 % por debajo de la $T_c$ de PBC, y las extrapolaciones lineales en $1/L$ no son fiables con esos tamaños.
 
 ## Referencias principales

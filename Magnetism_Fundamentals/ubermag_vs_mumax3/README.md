@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Two examples from the Ubermag documentation, *Field operations 2* (energy terms of a Bloch skyrmion) and *Torque magnetometry* (torque sweep of a box with uniaxial anisotropy), are explained for an undergraduate magnetism course and reimplemented in MuMax3. With the same model, MuMax3 reproduces Ubermag/OOMMF: energy terms agree within $1.2\times10^{-6}$, explicit Euler states within $10^{-7}$ and torque curves within $4\times10^{-5}$ of their amplitude, provided the DMI has open boundaries and the gyromagnetic ratio is halved when precession is disabled. The remaining difference between relaxed skyrmions is physical: the circular skyrmion is a saddle point, unstable against an elliptical deformation that lowers the energy by 1.5 %, and single-precision rounding in MuMax3 seeds that mode. The torque amplitude is the effective anisotropy of the box, which a macrospin with analytical demagnetizing factors reproduces within 1.2 %. Most of the 26- and 316-fold wall-clock ratios come from a fixed cost of 6.15 s per OOMMF call; a Numba calculator that solves the same Ubermag systems inside the Python process removes it, matching OOMMF within $7\times10^{-9}$ and running the torque sweep 21 times faster.
+Two examples from the Ubermag documentation, *Field operations 2* (energy terms of a Bloch skyrmion) and *Torque magnetometry* (torque sweep of a box with uniaxial anisotropy), are explained for an undergraduate magnetism course and reimplemented in MuMax3. With the same model, MuMax3 reproduces Ubermag/OOMMF: energy terms agree within $1.2\times10^{-6}$, explicit Euler states within $10^{-7}$ and torque curves within $4\times10^{-5}$ of their amplitude, provided the DMI has open boundaries and the gyromagnetic ratio is halved when precession is disabled. The remaining difference between relaxed skyrmions is physical. The circular skyrmion is a saddle point, unstable against an elliptical deformation that lowers the energy by 1.5 %, and single-precision rounding in MuMax3 seeds that mode. The torque amplitude is the effective anisotropy of the box, which a macrospin with analytical demagnetizing factors reproduces within 1.2 %. Most of the 26- and 316-fold wall-clock ratios come from a fixed cost of 6.15 s per OOMMF call; a Numba calculator that solves the same Ubermag systems inside the Python process removes it, matching OOMMF within $7\times10^{-9}$ and running the torque sweep 21 times faster.
 
 ## Descripción
 
@@ -15,7 +15,7 @@ El proyecto toma dos ejemplos de la documentación de Ubermag y los presenta par
 
 Un tercer notebook, `ubermag_numba_calculator.ipynb`, resuelve los dos problemas con un calculador propio en Numba que lee el mismo objeto `system` de Ubermag y calcula dentro del proceso de Python, sin llamar a OOMMF, y compara sus resultados y sus tiempos con los de OOMMF en la misma sesión.
 
-En los dos notebooks de los ejemplos, las operaciones de cálculo de las celdas de código son las originales; las celdas añaden comentarios y cambian la presentación de los resultados (la sección 1 de cada notebook detalla qué cambia). Lo añadido está en las celdas de Markdown: los fundamentos físicos de cada término, la explicación de cada bloque de código, el análisis de los resultados y una sección 8 que repite cada problema en MuMax3 y compara los resultados y los tiempos de ejecución de las dos herramientas.
+En los dos notebooks de los ejemplos, las operaciones de cálculo de las celdas de código son las originales; las celdas añaden comentarios y cambian la presentación de los resultados (la sección 1 de cada notebook detalla qué cambia). Lo añadido está en las celdas de Markdown, que contienen los fundamentos físicos de cada término, la explicación de cada bloque de código, el análisis de los resultados y una sección 8 que repite cada problema en MuMax3 y compara los resultados y los tiempos de ejecución de las dos herramientas.
 
 ## Resultados principales
 
@@ -32,7 +32,7 @@ En los dos notebooks de los ejemplos, las operaciones de cálculo de las celdas 
 | Calculador en Numba frente a OOMMF (misma sesión) | energías del skyrmion a $4.4\times10^{-7}$, estado relajado a $5.6\times10^{-7}$ por celda y curva de torque a $6.9\times10^{-9}$ de la amplitud |
 | Tiempo con el calculador en Numba (misma sesión) | skyrmion, 1 minimización y 12 consultas: 3.6 ms frente a 82.4 s; torque, 72 minimizaciones: 21.6 s frente a 462.2 s |
 
-Los tiempos describen el flujo de trabajo en un equipo concreto: cada llamada de Ubermag lanza un proceso de OOMMF con un costo fijo de 6.15 s, y con la malla de 72 000 celdas el cálculo añade solo unos 0.33 s, mientras que MuMax3 resuelve todo en un único proceso en la GPU. No son una medida de la velocidad de los solvers. El calculador en Numba lo comprueba: al resolver el mismo problema dentro del proceso de Python desaparece el costo fijo, y cada minimización de la caja tarda 0.22 s, del mismo orden que la parte de cálculo de OOMMF.
+Los tiempos describen el flujo de trabajo en un equipo concreto, en el que cada llamada de Ubermag lanza un proceso de OOMMF con un costo fijo de 6.15 s, y con la malla de 72 000 celdas el cálculo añade solo unos 0.33 s, mientras que MuMax3 resuelve todo en un único proceso en la GPU. No son una medida de la velocidad de los solvers. El calculador en Numba lo comprueba, pues al resolver el mismo problema dentro del proceso de Python desaparece el costo fijo, y cada minimización de la caja tarda 0.22 s, del mismo orden que la parte de cálculo de OOMMF.
 
 **Estados del skyrmion.** Los dos códigos dibujados con la misma función, junto con la diferencia celda a celda.
 
@@ -148,7 +148,7 @@ python -m pytest tests
 
 Cada script lee sus datos de `mumax3/` y `results/` y escribe sus figuras en `figures/`, sin importar desde qué carpeta se ejecute. Los scripts de validación y de figuras funcionan sin GPU con las salidas de MuMax3 y los datos de Ubermag incluidos. El benchmark de los notebooks tarda unos 30 minutos en el equipo de la tabla, casi todo en el notebook de torque con Ubermag, y el de tamaño, unos 3 minutos; con `--skip-ubermag` o `--skip-mumax3`, cada uno repite solo una parte y conserva las filas ya medidas de la otra.
 
-El notebook del calculador en Numba compara con OOMMF en la misma sesión, así que el kernel debe encontrar el ejecutable `oommf`. `scripts/run_notebook.py`, ejecutado desde una terminal con el entorno activado, lo garantiza: el kernel hereda el entorno de la terminal. Tarda unos 10 minutos, casi todo en las 85 llamadas a OOMMF; sin OOMMF, el notebook se ejecuta igual y compara con los resultados de Ubermag guardados en `results/`.
+El notebook del calculador en Numba compara con OOMMF en la misma sesión, así que el kernel debe encontrar el ejecutable `oommf`. `scripts/run_notebook.py`, ejecutado desde una terminal con el entorno activado, se encarga de eso, porque el kernel hereda el entorno de la terminal. Tarda unos 10 minutos, casi todo en las 85 llamadas a OOMMF; sin OOMMF, el notebook se ejecuta igual y compara con los resultados de Ubermag guardados en `results/`.
 
 Para guardar los datos numéricos de Ubermag en `results/`, que usan los scripts de validación, se ejecuta una pasada aparte; esa pasada no modifica las tablas de tiempos:
 
@@ -163,13 +163,13 @@ Ejecutado el 31 de octubre de 2026 en un equipo con Windows 11, Intel Core i7-14
 ## Limitaciones
 
 - La comparación de tiempos corresponde a un equipo y a una instalación. El costo fijo de 6.15 s por llamada a OOMMF puede ser distinto en otros equipos y sistemas operativos (en Windows incluye un proceso adicional de `killoommf` por llamada).
-- El tiempo de una sola minimización de MuMax3 no se pudo aislar como diferencia de dos procesos: queda por debajo de la dispersión entre procesos, unos 0.02 s. La cifra de 0.018 s por ángulo es una estimación a partir del barrido completo.
+- El tiempo de una sola minimización de MuMax3 no se pudo aislar como diferencia de dos procesos, porque queda por debajo de la dispersión entre procesos, unos 0.02 s. La cifra de 0.018 s por ángulo es una estimación a partir del barrido completo.
 - OOMMF trabaja en CPU con doble precisión y MuMax3 en GPU con precisión simple; los dos minimizan con algoritmos y criterios de parada distintos: `MinDriver` usa gradiente conjugado y `stopping_mxHxm` $=0.1$ A/m (valores por defecto de `oommfc` 0.66.0), y `Minimize()` de MuMax3, un criterio sobre el cambio de $\mathbf m$ entre iteraciones.
 - La inestabilidad elíptica del skyrmion circular se estableció con la réplica en `numpy` y con el estado relajado de MuMax3. No se relajó un estado perturbado en OOMMF ni en MuMax3 hasta el skyrmion alargado.
 - En el skyrmion, `Minimize()` de MuMax3 se detuvo lejos del equilibrio en una prueba y no se determinó por qué; el script relaja con dinámica amortiguada y `Relax()`, y comprueba `MaxTorque`.
 - La diferencia de 1.2 % entre la simulación de torque y el macroespín con anisotropía de forma es compatible con la magnetización no uniforme cerca de las caras de la caja y con la discretización, pero no se separó cada contribución.
 - El calculador en Numba cubre los términos y las mallas de estos dos problemas (sin campo desmagnetizante con condiciones periódicas) y solo minimiza la energía; no sustituye a OOMMF. Su compilación, unos 7 s, se paga una vez por sesión de Python.
-- Ubermag también puede usar MuMax3 como calculador (`mumax3c`, incluido en el metapaquete `ubermag`). Aquí no se usó: los scripts `.mx3` están escritos a mano para controlar cada ajuste de MuMax3.
+- Ubermag también puede usar MuMax3 como calculador (`mumax3c`, incluido en el metapaquete `ubermag`). Aquí no se usó, porque los scripts `.mx3` están escritos a mano para controlar cada ajuste de MuMax3.
 
 ## Origen y licencia de los ejemplos
 
